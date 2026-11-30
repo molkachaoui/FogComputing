@@ -1,0 +1,31 @@
+# Nœud Fog 2 (Ola) : régression logistique.
+# Avant de lancer : mettre l'IP du PC de Molka dans le fichier .env de ce dossier.
+# Lancer depuis ce dossier :  docker compose up -d
+
+name: fog-noeud2-ola
+
+x-app: &app
+  image: fog-app:latest
+  pull_policy: never      # image construite localement (voir le service qui a 'build')
+  restart: always
+  volumes: ["../../modeles:/modeles", "../../data:/data"]
+
+services:
+  mosquitto-n2:
+    image: eclipse-mosquitto:2.0.20
+    restart: always
+    volumes: ["../../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+  iot-sim-n2:
+    <<: *app
+    command: python iot_sim.py
+    environment: {NOEUD: noeud2, BROKERS: "mosquitto-n2,${IP_MOLKA:?mettre IP_MOLKA dans .env}:1884"}
+  detecteur-n2:
+    <<: *app
+    build: ../../app           # un seul service construit l'image (évite l'erreur "already exists")
+    pull_policy: missing
+    command: python detecteur.py
+    environment:
+      NOEUD: noeud2
+      BROKER_LOCAL: mosquitto-n2
+      BROKERS_AGENT: "${IP_MOLKA:?mettre IP_MOLKA dans .env}:1883,${IP_MOLKA}:1884"   # agent (nœud 3), sinon Cloud
+      BROKER_CLOUD: "${IP_MOLKA}:1884"

@@ -1,0 +1,60 @@
+# Nœud Fog 3 (Molka) : Random Forest + agent orchestrateur + Cloud de secours.
+# Lancer depuis ce dossier :  docker compose up -d
+# Ports ouverts aux PC des amis : 1883 (broker nœud 3 / agent), 1884 (broker Cloud), 8080 (page d'état)
+
+name: fog-noeud3-molka
+
+x-app: &app
+  image: fog-app:latest
+  pull_policy: never      # image construite localement (voir le service qui a 'build')
+  restart: always
+  volumes: ["../../modeles:/modeles", "../../data:/data"]
+
+x-broker: &broker
+  image: eclipse-mosquitto:2.0.20
+  restart: always
+  volumes: ["../../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+
+services:
+  # ---------------- NŒUD 3 (Random Forest + agent) ----------------
+  mosquitto-n3:
+    <<: *broker
+    ports: ["1883:1883"]
+  iot-sim-n3:
+    <<: *app
+    command: python iot_sim.py
+    environment: {NOEUD: noeud3, BROKERS: "mosquitto-n3,mosquitto-cloud"}
+  detecteur-n3:
+    <<: *app
+    build: ../../app           # un seul service construit l'image (évite l'erreur "already exists")
+    pull_policy: missing
+    command: python detecteur.py
+    environment: {NOEUD: noeud3, BROKER_LOCAL: mosquitto-n3, BROKERS_AGENT: "mosquitto-n3,mosquitto-cloud", BROKER_CLOUD: mosquitto-cloud}
+  agent:
+    <<: *app
+    command: python agent.py
+    environment: {NOM: agent, BROKERS: "mosquitto-n3,mosquitto-cloud", BROKER_CLOUD: mosquitto-cloud, DUREE_BLOCAGE: "${DUREE_BLOCAGE:-300}"}
+
+  # ---------------- CLOUD DE SECOURS ----------------
+  mosquitto-cloud:
+    <<: *broker
+    ports: ["1884:1883"]
+  cloud:
+    <<: *app
+    command: python cloud.py
+    ports: ["8080:8080"]
+  agent-secours:
+    <<: *app
+    command: python agent.py
+    environment: {NOM: agent-secours, SECOURS: "1", BROKERS: "mosquitto-n3,mosquitto-cloud", BROKER_CLOUD: mosquitto-cloud, DUREE_BLOCAGE: "${DUREE_BLOCAGE:-300}"}
+  detecteur-cloud:
+    <<: *app
+    command: python detecteur.py
+    environment: {NOEUD: cloud, BROKER_LOCAL: mosquitto-cloud, BROKERS_AGENT: "mosquitto-n3,mosquitto-cloud", BROKER_CLOUD: mosquitto-cloud}
+
+  # ---------------- ENTRAÎNEMENT DES MODÈLES (lancé à la demande) ----------------
+  entrainement:
+    <<: *app
+    restart: "no"
+    profiles: [outils]
+    entrypoint: ["python", "entrainer.py"]

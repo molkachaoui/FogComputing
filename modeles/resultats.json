@@ -1,0 +1,617 @@
+{
+  "protocole": {
+    "date": "2026-11-30 17:35",
+    "lignes_train": 492471,
+    "lignes_test": 187495,
+    "decoupage": "par fichier de capture (30 % des fichiers en test)",
+    "fichiers_test": [
+      "Benign_Final/BenignTraffic3.pcap.csv",
+      "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation11.pcap.csv",
+      "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv",
+      "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation2.pcap.csv",
+      "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood11.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood2.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood21.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood22.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood24.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood26.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood3.pcap.csv",
+      "DDoS-ICMP_Flood/DDoS-ICMP_Flood8.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation14.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation17.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation4.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation5.pcap.csv",
+      "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation8.pcap.csv",
+      "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv",
+      "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood1.pcap.csv",
+      "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv",
+      "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood15.pcap.csv",
+      "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood9.pcap.csv",
+      "DDoS-RSTFINFLOOD/DDoS-RSTFINFlood.pcap.csv",
+      "DDoS-RSTFINFLOOD/DDoS-RSTFINFlood1.pcap.csv",
+      "DDoS-RSTFINFLOOD/DDoS-RSTFINFlood15.pcap.csv",
+      "DDoS-RSTFINFLOOD/DDoS-RSTFINFlood3.pcap.csv",
+      "DDoS-RSTFINFLOOD/DDoS-RSTFINFlood4.pcap.csv",
+      "DDoS-SYN_Flood/DDoS-SYN_Flood13.pcap.csv",
+      "DDoS-SYN_Flood/DDoS-SYN_Flood14.pcap.csv",
+      "DDoS-SYN_Flood/DDoS-SYN_Flood5.pcap.csv",
+      "DDoS-SYN_Flood/DDoS-SYN_Flood6.pcap.csv",
+      "DDoS-SYN_Flood/DDoS-SYN_Flood8.pcap.csv",
+      "DDoS-SynonymousIP_Flood/DDoS-SynonymousIP_Flood13.pcap.csv",
+      "DDoS-SynonymousIP_Flood/DDoS-SynonymousIP_Flood3.pcap.csv",
+      "DDoS-SynonymousIP_Flood/DDoS-SynonymousIP_Flood4.pcap.csv",
+      "DDoS-SynonymousIP_Flood/DDoS-SynonymousIP_Flood8.pcap.csv",
+      "DDoS-TCP_Flood/DDoS-TCP_Flood13.pcap.csv",
+      "DDoS-TCP_Flood/DDoS-TCP_Flood14.pcap.csv",
+      "DDoS-TCP_Flood/DDoS-TCP_Flood15.pcap.csv",
+      "DDoS-TCP_Flood/DDoS-TCP_Flood3.pcap.csv",
+      "DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood13.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood14.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood17.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood19.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood2.pcap.csv",
+      "DDoS-UDP_Flood/DDoS-UDP_Flood3.pcap.csv",
+      "DDoS-UDP_Fragmentation/DDoS-UDP_Fragmentation11.pcap.csv",
+      "DDoS-UDP_Fragmentation/DDoS-UDP_Fragmentation12.pcap.csv",
+      "DDoS-UDP_Fragmentation/DDoS-UDP_Fragmentation4.pcap.csv",
+      "DDoS-UDP_Fragmentation/DDoS-UDP_Fragmentation8.pcap.csv"
+    ],
+    "features": [
+      "Header_Length",
+      "Protocol Type",
+      "Rate",
+      "fin_flag_number",
+      "syn_flag_number",
+      "rst_flag_number",
+      "psh_flag_number",
+      "ack_flag_number",
+      "TCP",
+      "UDP",
+      "ICMP",
+      "Min",
+      "Max",
+      "AVG",
+      "Tot size",
+      "IAT",
+      "Variance"
+    ],
+    "familles_non_iid": {
+      "noeud1": [
+        "DDoS-SYN_Flood",
+        "DDoS-TCP_Flood",
+        "DDoS-SynonymousIP_Flood",
+        "DDoS-PSHACK_FLOOD",
+        "DDoS-RSTFINFLOOD"
+      ],
+      "noeud2": [
+        "DDoS-UDP_Flood",
+        "DDoS-UDP_Fragmentation",
+        "DDoS-ICMP_Flood"
+      ],
+      "noeud3": [
+        "DDoS-ICMP_Fragmentation",
+        "DDoS-ACK_Fragmentation",
+        "DDoS-HTTP_Flood",
+        "DDoS-SlowLoris"
+      ]
+    },
+    "repartition_deployee": "non_iid",
+    "test_par_classe": {
+      "BenignTraffic": 79992,
+      "DDoS-ICMP_Flood": 15999,
+      "DDoS-UDP_Flood": 12000,
+      "DDoS-ICMP_Fragmentation": 11999,
+      "DDoS-TCP_Flood": 10000,
+      "DDoS-SYN_Flood": 10000,
+      "DDoS-PSHACK_FLOOD": 10000,
+      "DDoS-RSTFINFLOOD": 10000,
+      "DDoS-ACK_Fragmentation": 8000,
+      "DDoS-SynonymousIP_Flood": 8000,
+      "DDoS-UDP_Fragmentation": 7998,
+      "DDoS-HTTP_Flood": 1759,
+      "DDoS-SlowLoris": 1748
+    }
+  },
+  "scenarios": {
+    "cloud_centralise": {
+      "modele": "XGBoost global",
+      "lignes_train": 492471,
+      "precision": 1.0,
+      "rappel": 0.9996,
+      "f1": 0.9998,
+      "faux_positifs": 0.0,
+      "matrice": {
+        "vrais_normaux": 79990,
+        "faux_positifs": 2,
+        "attaques_manquees": 48,
+        "attaques_detectees": 107455
+      },
+      "par_classe": {
+        "BenignTraffic": 0.0,
+        "DDoS-ACK_Fragmentation": 0.9999,
+        "DDoS-HTTP_Flood": 1.0,
+        "DDoS-ICMP_Flood": 1.0,
+        "DDoS-ICMP_Fragmentation": 0.9997,
+        "DDoS-PSHACK_FLOOD": 0.9998,
+        "DDoS-RSTFINFLOOD": 1.0,
+        "DDoS-SYN_Flood": 1.0,
+        "DDoS-SlowLoris": 0.9823,
+        "DDoS-SynonymousIP_Flood": 1.0,
+        "DDoS-TCP_Flood": 0.9999,
+        "DDoS-UDP_Flood": 1.0,
+        "DDoS-UDP_Fragmentation": 0.9987
+      }
+    },
+    "iid": {
+      "seul_noeud1": {
+        "modele": "XGBClassifier",
+        "lignes_train": 164157,
+        "precision": 1.0,
+        "rappel": 0.9993,
+        "f1": 0.9997,
+        "faux_positifs": 0.0,
+        "matrice": {
+          "vrais_normaux": 79989,
+          "faux_positifs": 3,
+          "attaques_manquees": 70,
+          "attaques_detectees": 107433
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0,
+          "DDoS-ACK_Fragmentation": 0.9999,
+          "DDoS-HTTP_Flood": 1.0,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9997,
+          "DDoS-PSHACK_FLOOD": 0.9997,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 1.0,
+          "DDoS-SlowLoris": 0.9748,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9999,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.998
+        }
+      },
+      "seul_noeud2": {
+        "modele": "LogisticRegression",
+        "lignes_train": 164157,
+        "precision": 0.9941,
+        "rappel": 0.9829,
+        "f1": 0.9885,
+        "faux_positifs": 0.0078,
+        "matrice": {
+          "vrais_normaux": 79366,
+          "faux_positifs": 626,
+          "attaques_manquees": 1839,
+          "attaques_detectees": 105664
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0078,
+          "DDoS-ACK_Fragmentation": 0.9952,
+          "DDoS-HTTP_Flood": 0.6703,
+          "DDoS-ICMP_Flood": 0.9997,
+          "DDoS-ICMP_Fragmentation": 0.991,
+          "DDoS-PSHACK_FLOOD": 0.9995,
+          "DDoS-RSTFINFLOOD": 0.9997,
+          "DDoS-SYN_Flood": 0.9992,
+          "DDoS-SlowLoris": 0.4251,
+          "DDoS-SynonymousIP_Flood": 0.9998,
+          "DDoS-TCP_Flood": 0.9995,
+          "DDoS-UDP_Flood": 0.9998,
+          "DDoS-UDP_Fragmentation": 0.9904
+        }
+      },
+      "seul_noeud3": {
+        "modele": "RandomForestClassifier",
+        "lignes_train": 164157,
+        "precision": 0.9999,
+        "rappel": 0.998,
+        "f1": 0.9989,
+        "faux_positifs": 0.0001,
+        "matrice": {
+          "vrais_normaux": 79981,
+          "faux_positifs": 11,
+          "attaques_manquees": 217,
+          "attaques_detectees": 107286
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0001,
+          "DDoS-ACK_Fragmentation": 0.9982,
+          "DDoS-HTTP_Flood": 0.9983,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9989,
+          "DDoS-PSHACK_FLOOD": 0.9996,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 0.9999,
+          "DDoS-SlowLoris": 0.9165,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9998,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.9961
+        }
+      },
+      "collab_majorite": {
+        "regle": "au moins 2 nœuds sur 3 disent attaque",
+        "precision": 0.9999,
+        "rappel": 0.9985,
+        "f1": 0.9992,
+        "faux_positifs": 0.0001,
+        "matrice": {
+          "vrais_normaux": 79982,
+          "faux_positifs": 10,
+          "attaques_manquees": 163,
+          "attaques_detectees": 107340
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0001,
+          "DDoS-ACK_Fragmentation": 0.9988,
+          "DDoS-HTTP_Flood": 0.9983,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9995,
+          "DDoS-PSHACK_FLOOD": 0.9996,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 1.0,
+          "DDoS-SlowLoris": 0.9365,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9999,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.9969
+        }
+      },
+      "collab_moyenne": {
+        "regle": "moyenne des probabilités >= 0,5",
+        "precision": 0.9999,
+        "rappel": 0.9986,
+        "f1": 0.9993,
+        "faux_positifs": 0.0001,
+        "matrice": {
+          "vrais_normaux": 79984,
+          "faux_positifs": 8,
+          "attaques_manquees": 146,
+          "attaques_detectees": 107357
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0001,
+          "DDoS-ACK_Fragmentation": 0.999,
+          "DDoS-HTTP_Flood": 0.9989,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9997,
+          "DDoS-PSHACK_FLOOD": 0.9997,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 1.0,
+          "DDoS-SlowLoris": 0.9411,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9999,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.9971
+        }
+      },
+      "collab_un_sur": {
+        "regle": "au moins un nœud sûr à 90%",
+        "precision": 0.9994,
+        "rappel": 0.9989,
+        "f1": 0.9992,
+        "faux_positifs": 0.0008,
+        "matrice": {
+          "vrais_normaux": 79930,
+          "faux_positifs": 62,
+          "attaques_manquees": 114,
+          "attaques_detectees": 107389
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0008,
+          "DDoS-ACK_Fragmentation": 0.9996,
+          "DDoS-HTTP_Flood": 0.9983,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9995,
+          "DDoS-PSHACK_FLOOD": 0.9996,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 0.9999,
+          "DDoS-SlowLoris": 0.96,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9999,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.9971
+        }
+      },
+      "collab_2_noeuds_cloud_arbitre": {
+        "regle": "nœuds 2 et 3 ; s'ils ne sont pas d'accord, le Cloud tranche",
+        "precision": 0.9999,
+        "rappel": 0.9985,
+        "f1": 0.9992,
+        "faux_positifs": 0.0001,
+        "matrice": {
+          "vrais_normaux": 79983,
+          "faux_positifs": 9,
+          "attaques_manquees": 158,
+          "attaques_detectees": 107345
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0001,
+          "DDoS-ACK_Fragmentation": 0.9988,
+          "DDoS-HTTP_Flood": 0.9983,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9995,
+          "DDoS-PSHACK_FLOOD": 0.9997,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 1.0,
+          "DDoS-SlowLoris": 0.9376,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9999,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.997
+        }
+      }
+    },
+    "non_iid": {
+      "seul_noeud1": {
+        "modele": "XGBClassifier",
+        "lignes_train": 191994,
+        "precision": 1.0,
+        "rappel": 0.5597,
+        "f1": 0.7177,
+        "faux_positifs": 0.0,
+        "matrice": {
+          "vrais_normaux": 79990,
+          "faux_positifs": 2,
+          "attaques_manquees": 47335,
+          "attaques_detectees": 60168
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0,
+          "DDoS-ACK_Fragmentation": 0.2339,
+          "DDoS-HTTP_Flood": 0.647,
+          "DDoS-ICMP_Flood": 0.0556,
+          "DDoS-ICMP_Fragmentation": 0.3673,
+          "DDoS-PSHACK_FLOOD": 0.9995,
+          "DDoS-RSTFINFLOOD": 0.9998,
+          "DDoS-SYN_Flood": 0.9998,
+          "DDoS-SlowLoris": 0.3987,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9997,
+          "DDoS-UDP_Flood": 0.0735,
+          "DDoS-UDP_Fragmentation": 0.2871
+        }
+      },
+      "seul_noeud2": {
+        "modele": "LogisticRegression",
+        "lignes_train": 165993,
+        "precision": 0.9931,
+        "rappel": 0.575,
+        "f1": 0.7283,
+        "faux_positifs": 0.0054,
+        "matrice": {
+          "vrais_normaux": 79561,
+          "faux_positifs": 431,
+          "attaques_manquees": 45690,
+          "attaques_detectees": 61813
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0054,
+          "DDoS-ACK_Fragmentation": 0.4925,
+          "DDoS-HTTP_Flood": 0.0114,
+          "DDoS-ICMP_Flood": 0.9994,
+          "DDoS-ICMP_Fragmentation": 0.9812,
+          "DDoS-PSHACK_FLOOD": 0.0018,
+          "DDoS-RSTFINFLOOD": 0.9996,
+          "DDoS-SYN_Flood": 0.0022,
+          "DDoS-SlowLoris": 0.0927,
+          "DDoS-SynonymousIP_Flood": 0.001,
+          "DDoS-TCP_Flood": 0.0028,
+          "DDoS-UDP_Flood": 0.9993,
+          "DDoS-UDP_Fragmentation": 0.9832
+        }
+      },
+      "seul_noeud3": {
+        "modele": "RandomForestClassifier",
+        "lignes_train": 134484,
+        "precision": 0.9998,
+        "rappel": 0.6345,
+        "f1": 0.7763,
+        "faux_positifs": 0.0002,
+        "matrice": {
+          "vrais_normaux": 79977,
+          "faux_positifs": 15,
+          "attaques_manquees": 39290,
+          "attaques_detectees": 68213
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0002,
+          "DDoS-ACK_Fragmentation": 0.999,
+          "DDoS-HTTP_Flood": 1.0,
+          "DDoS-ICMP_Flood": 0.0088,
+          "DDoS-ICMP_Fragmentation": 0.9994,
+          "DDoS-PSHACK_FLOOD": 0.9985,
+          "DDoS-RSTFINFLOOD": 0.7884,
+          "DDoS-SYN_Flood": 0.8857,
+          "DDoS-SlowLoris": 0.9548,
+          "DDoS-SynonymousIP_Flood": 0.8975,
+          "DDoS-TCP_Flood": 0.199,
+          "DDoS-UDP_Flood": 0.0695,
+          "DDoS-UDP_Fragmentation": 0.9916
+        }
+      },
+      "collab_majorite": {
+        "regle": "au moins 2 nœuds sur 3 disent attaque",
+        "precision": 1.0,
+        "rappel": 0.6214,
+        "f1": 0.7665,
+        "faux_positifs": 0.0,
+        "matrice": {
+          "vrais_normaux": 79992,
+          "faux_positifs": 0,
+          "attaques_manquees": 40701,
+          "attaques_detectees": 66802
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0,
+          "DDoS-ACK_Fragmentation": 0.6249,
+          "DDoS-HTTP_Flood": 0.6492,
+          "DDoS-ICMP_Flood": 0.0566,
+          "DDoS-ICMP_Fragmentation": 0.9984,
+          "DDoS-PSHACK_FLOOD": 0.9984,
+          "DDoS-RSTFINFLOOD": 0.9999,
+          "DDoS-SYN_Flood": 0.8858,
+          "DDoS-SlowLoris": 0.4342,
+          "DDoS-SynonymousIP_Flood": 0.8974,
+          "DDoS-TCP_Flood": 0.1993,
+          "DDoS-UDP_Flood": 0.0919,
+          "DDoS-UDP_Fragmentation": 0.9877
+        }
+      },
+      "collab_moyenne": {
+        "regle": "moyenne des probabilités >= 0,5",
+        "precision": 1.0,
+        "rappel": 0.6353,
+        "f1": 0.777,
+        "faux_positifs": 0.0,
+        "matrice": {
+          "vrais_normaux": 79992,
+          "faux_positifs": 0,
+          "attaques_manquees": 39202,
+          "attaques_detectees": 68301
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0,
+          "DDoS-ACK_Fragmentation": 0.6886,
+          "DDoS-HTTP_Flood": 0.6447,
+          "DDoS-ICMP_Flood": 0.0839,
+          "DDoS-ICMP_Fragmentation": 0.998,
+          "DDoS-PSHACK_FLOOD": 0.9985,
+          "DDoS-RSTFINFLOOD": 0.9999,
+          "DDoS-SYN_Flood": 0.8858,
+          "DDoS-SlowLoris": 0.4188,
+          "DDoS-SynonymousIP_Flood": 0.8974,
+          "DDoS-TCP_Flood": 0.2004,
+          "DDoS-UDP_Flood": 0.1395,
+          "DDoS-UDP_Fragmentation": 0.989
+        }
+      },
+      "collab_un_sur": {
+        "regle": "au moins un nœud sûr à 90%",
+        "precision": 0.9991,
+        "rappel": 0.9956,
+        "f1": 0.9973,
+        "faux_positifs": 0.0013,
+        "matrice": {
+          "vrais_normaux": 79892,
+          "faux_positifs": 100,
+          "attaques_manquees": 477,
+          "attaques_detectees": 107026
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0013,
+          "DDoS-ACK_Fragmentation": 0.9972,
+          "DDoS-HTTP_Flood": 0.9824,
+          "DDoS-ICMP_Flood": 0.9998,
+          "DDoS-ICMP_Fragmentation": 0.9975,
+          "DDoS-PSHACK_FLOOD": 0.9995,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 0.9998,
+          "DDoS-SlowLoris": 0.8124,
+          "DDoS-SynonymousIP_Flood": 0.9999,
+          "DDoS-TCP_Flood": 0.9997,
+          "DDoS-UDP_Flood": 0.9998,
+          "DDoS-UDP_Fragmentation": 0.9937
+        }
+      },
+      "collab_2_noeuds_cloud_arbitre": {
+        "regle": "nœuds 2 et 3 ; s'ils ne sont pas d'accord, le Cloud tranche",
+        "precision": 1.0,
+        "rappel": 0.9059,
+        "f1": 0.9506,
+        "faux_positifs": 0.0,
+        "matrice": {
+          "vrais_normaux": 79990,
+          "faux_positifs": 2,
+          "attaques_manquees": 10115,
+          "attaques_detectees": 97388
+        },
+        "par_classe": {
+          "BenignTraffic": 0.0,
+          "DDoS-ACK_Fragmentation": 0.999,
+          "DDoS-HTTP_Flood": 1.0,
+          "DDoS-ICMP_Flood": 0.9999,
+          "DDoS-ICMP_Fragmentation": 0.9994,
+          "DDoS-PSHACK_FLOOD": 0.9985,
+          "DDoS-RSTFINFLOOD": 1.0,
+          "DDoS-SYN_Flood": 0.8846,
+          "DDoS-SlowLoris": 0.9548,
+          "DDoS-SynonymousIP_Flood": 0.8972,
+          "DDoS-TCP_Flood": 0.1991,
+          "DDoS-UDP_Flood": 1.0,
+          "DDoS-UDP_Fragmentation": 0.9975
+        }
+      }
+    }
+  },
+  "controles": {
+    "ancien_decoupage_avec_fuite": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "faux_positifs": 0.0
+    },
+    "ancien_decoupage_sans_fuite": {
+      "precision": 0.9999,
+      "rappel": 0.9995,
+      "f1": 0.9997,
+      "faux_positifs": 0.0001
+    },
+    "decoupage_par_fichier": {
+      "precision": 1.0,
+      "rappel": 0.9996,
+      "f1": 0.9998,
+      "faux_positifs": 0.0
+    },
+    "features_importantes": {
+      "Header_Length": 0.523,
+      "ack_flag_number": 0.202,
+      "IAT": 0.124,
+      "syn_flag_number": 0.046,
+      "rst_flag_number": 0.036
+    },
+    "decoupage_par_fichier_sans_IAT": {
+      "precision": 1.0,
+      "rappel": 0.9995,
+      "f1": 0.9997,
+      "faux_positifs": 0.0
+    }
+  },
+  "noeud1": {
+    "modele": "XGBClassifier",
+    "precision": 1.0,
+    "rappel": 0.5597,
+    "f1": 0.7177,
+    "faux_positifs": 0.0
+  },
+  "noeud2": {
+    "modele": "LogisticRegression",
+    "precision": 0.9931,
+    "rappel": 0.575,
+    "f1": 0.7283,
+    "faux_positifs": 0.0054
+  },
+  "noeud3": {
+    "modele": "RandomForestClassifier",
+    "precision": 0.9998,
+    "rappel": 0.6345,
+    "f1": 0.7763,
+    "faux_positifs": 0.0002
+  },
+  "cloud": {
+    "modele": "XGBoost global",
+    "precision": 1.0,
+    "rappel": 0.9996,
+    "f1": 0.9998,
+    "faux_positifs": 0.0
+  },
+  "vote_majorite": {
+    "precision": 1.0,
+    "rappel": 0.6214,
+    "f1": 0.7665
+  }
+}
